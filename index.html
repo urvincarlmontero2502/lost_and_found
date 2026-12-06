@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Lost &amp; Found Item Tracking System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <span class="badge-demo">Interactive Frontend Prototype</span>
+        <h1>Campus Lost &amp; Found Tracking System</h1>
+      </div>
+      <nav class="main-nav" aria-label="Primary">
+        <button type="button" class="tab-btn active" data-view="found">Found Items</button>
+        <button type="button" class="tab-btn" data-view="report">Report Found Item</button>
+        <button type="button" class="tab-btn" data-view="claim">Claim Item</button>
+        <button type="button" class="tab-btn" data-view="admin">Admin Dashboard</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- VIEW 1: FOUND ITEMS -->
+    <section id="view-found" class="view-section">
+      <div class="section-head">
+        <div>
+          <h2>Recorded Found Items</h2>
+          <p class="subtitle">Browse items turned in to Campus Security and submit a claim request.</p>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="search-input" class="input" placeholder="Search title, category, location..." />
+          <select id="category-filter" class="input">
+            <option value="All">All Categories</option>
+          </select>
+        </div>
+      </div>
+      <div id="found-grid" class="cards-grid"></div>
+      <p id="found-empty" class="empty-msg hidden">No matching found items.</p>
+    </section>
+
+    <!-- VIEW 2: REPORT FOUND ITEM -->
+    <section id="view-report" class="view-section hidden">
+      <div class="form-card">
+        <h2>Add Found Item</h2>
+        <p class="subtitle">Log a newly recovered item into the tracking board.</p>
+        <form id="report-form" class="form-grid">
+          <label>
+            Item Title *
+            <input type="text" name="title" class="input" placeholder="e.g., Black Hydro Flask 32oz" required />
+          </label>
+          <label>
+            Category
+            <input type="text" name="category" class="input" placeholder="e.g., Electronics, ID / Wallet, Tumbler" />
+          </label>
+          <label>
+            Location Found
+            <input type="text" name="location_found" class="input" placeholder="e.g., CCIS Building 2nd Floor" />
+          </label>
+          <label>
+            Date Found *
+            <input type="date" name="date_found" class="input" required />
+          </label>
+          <label class="full-span">
+            Description
+            <textarea name="description" class="input" rows="3" placeholder="Color, brand, distinguishing marks..."></textarea>
+          </label>
+          <label class="full-span">
+            Photo (optional)
+            <input type="file" name="photo" id="report-photo" class="input" accept="image/*" />
+          </label>
+          <div class="full-span form-actions">
+            <button type="submit" class="btn btn-primary">Save Found Item</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CLAIM ITEM -->
+    <section id="view-claim" class="view-section hidden">
+      <div class="form-card">
+        <h2>Claim Found Item</h2>
+        <p class="subtitle">Select an unclaimed item and enter your name to coordinate pickup with Campus Security.</p>
+        <form id="claim-form" class="form-grid">
+          <label class="full-span">
+            Your Full Name *
+            <input type="text" name="claimer_name" class="input" placeholder="Enter your full name" required />
+          </label>
+          <label class="full-span">
+            Select Found Item *
+            <select name="item_id" id="claim-item-select" class="input" required></select>
+          </label>
+          <div class="full-span form-actions">
+            <button type="submit" class="btn btn-primary">Submit Claim</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ADMIN DASHBOARD -->
+    <section id="view-admin" class="view-section hidden">
+      <div id="admin-login-box" class="form-card narrow-card">
+        <h2>Admin Login</h2>
+        <p class="subtitle">Demo credentials: <code>admin</code> / <code>admin123</code></p>
+        <form id="login-form" class="form-grid">
+          <label class="full-span">
+            Username
+            <input type="text" name="username" class="input" value="admin" required />
+          </label>
+          <label class="full-span">
+            Password
+            <input type="password" name="password" class="input" value="admin123" required />
+          </label>
+          <div class="full-span form-actions">
+            <button type="submit" class="btn btn-primary">Login to Dashboard</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="admin-panel" class="hidden">
+        <div class="section-head">
+          <div>
+            <h2>Admin Dashboard</h2>
+            <p class="subtitle">Welcome, <strong id="admin-user-label">admin</strong> | Manage item statuses and records.</p>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="add-lost-toggle" class="btn btn-primary">+ Add Lost Report</button>
+            <button type="button" id="bulk-delete-btn" class="btn btn-danger">Delete Selected</button>
+            <button type="button" id="logout-btn" class="btn btn-secondary">Logout</button>
+          </div>
+        </div>
+
+        <div id="lost-form-drawer" class="form-card hidden" style="margin-bottom: 1.5rem;">
+          <h3>Record Lost Item Report</h3>
+          <form id="lost-form" class="form-grid">
+            <label>
+              Title *
+              <input type="text" name="title" class="input" required />
+            </label>
+            <label>
+              Category
+              <input type="text" name="category" class="input" />
+            </label>
+            <label>
+              Location Lost
+              <input type="text" name="location_lost" class="input" />
+            </label>
+            <label>
+              Date Lost *
+              <input type="date" name="date_lost" class="input" required />
+            </label>
+            <label class="full-span">
+              Description
+              <textarea name="description" class="input" rows="2"></textarea>
+            </label>
+            <div class="full-span form-actions">
+              <button type="submit" class="btn btn-primary">Save Lost Report</button>
+              <button type="button" id="cancel-lost-btn" class="btn btn-secondary">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="select-all" aria-label="Select all items" /></th>
+                <th>ID</th>
+                <th>Photo</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Claimed By</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Lost and Found Item Tracking System &mdash; UI Showcase (Static Vercel Deployment)</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
