@@ -3,34 +3,37 @@ const INITIAL_ITEMS = [
     id: 1,
     title: "Black Wireless Earbuds Case",
     category: "Electronics",
-    description: "Matte black charging case found near the main computer laboratory entrance.",
+    description:
+      "Matte black charging case found near the main computer laboratory entrance.",
     location: "CCIS Building, 1st Floor",
     date: "2026-11-18",
-    photo: "uploads/item_692fc01b18484.jpg",
+    photo: "uploads/black_earpod.jpg",
     status: "Found",
-    claimedBy: ""
+    claimedBy: "",
   },
   {
     id: 2,
     title: "Student ID & Lanyard",
     category: "ID / Documents",
-    description: "University student ID with blue department lanyard turned in at the guard house.",
+    description:
+      "University student ID with blue department lanyard turned in at the guard house.",
     location: "Main Campus Gate",
     date: "2026-11-20",
-    photo: "uploads/item_692fc0e4b7838.jpg",
+    photo: "uploads/Landyard.png",
     status: "Found",
-    claimedBy: ""
+    claimedBy: "",
   },
   {
     id: 3,
     title: "Insulated Stainless Tumbler",
     category: "Personal Item",
-    description: "Navy blue 24oz insulated water bottle left on the study table.",
+    description:
+      "Navy blue 24oz insulated water bottle left on the study table.",
     location: "University Library",
     date: "2026-11-22",
-    photo: "uploads/item_692fc157a1f8b.jpg",
+    photo: "uploads/tumbler.jpg",
     status: "Found",
-    claimedBy: ""
+    claimedBy: "",
   },
   {
     id: 4,
@@ -39,9 +42,9 @@ const INITIAL_ITEMS = [
     description: "Casio scientific calculator with protective slide cover.",
     location: "Room 204, Academic Building",
     date: "2026-11-24",
-    photo: "uploads/item_692fc93ba2170.jpg",
+    photo: "uploads/calc.jpg",
     status: "Found",
-    claimedBy: ""
+    claimedBy: "",
   },
   {
     id: 5,
@@ -52,22 +55,25 @@ const INITIAL_ITEMS = [
     date: "2026-11-26",
     photo: "uploads/item_692fc98c5e602.jpg",
     status: "Claimed",
-    claimedBy: "M. Santos"
+    claimedBy: "M. Santos",
   },
   {
     id: 6,
     title: "Folding Umbrella",
     category: "Accessories",
-    description: "Dark green compact umbrella found beside the covered walkway bench.",
+    description:
+      "Dark green compact umbrella found beside the covered walkway bench.",
     location: "Covered Walkway",
     date: "2026-11-28",
     photo: "uploads/item_692fcb2dbdf33.jpg",
     status: "Lost",
-    claimedBy: ""
-  }
+    claimedBy: "",
+  },
 ];
 
-let items = JSON.parse(localStorage.getItem("lf_demo_items") || "null") || [...INITIAL_ITEMS];
+let items = JSON.parse(localStorage.getItem("lf_demo_items") || "null") || [
+  ...INITIAL_ITEMS,
+];
 let isAdmin = localStorage.getItem("lf_demo_admin") === "true";
 
 function saveItems() {
@@ -87,8 +93,12 @@ const tabButtons = document.querySelectorAll(".tab-btn");
 const views = document.querySelectorAll(".view-section");
 
 function switchView(viewName) {
-  tabButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.view === viewName));
-  views.forEach((sec) => sec.classList.toggle("hidden", sec.id !== `view-${viewName}`));
+  tabButtons.forEach((btn) =>
+    btn.classList.toggle("active", btn.dataset.view === viewName),
+  );
+  views.forEach((sec) =>
+    sec.classList.toggle("hidden", sec.id !== `view-${viewName}`),
+  );
   if (viewName === "claim") renderClaimOptions();
   if (viewName === "admin") renderAdmin();
 }
@@ -99,19 +109,31 @@ tabButtons.forEach((btn) => {
 
 /* Render Found Items */
 function renderFoundItems() {
-  const search = document.getElementById("search-input").value.trim().toLowerCase();
+  const search = document
+    .getElementById("search-input")
+    .value.trim()
+    .toLowerCase();
   const categorySelect = document.getElementById("category-filter");
   const selectedCat = categorySelect.value;
 
-  const categories = ["All", ...new Set(items.filter((i) => i.status === "Found").map((i) => i.category))];
+  const categories = [
+    "All",
+    ...new Set(
+      items.filter((i) => i.status === "Found").map((i) => i.category),
+    ),
+  ];
   categorySelect.innerHTML = categories
-    .map((c) => `<option value="${c}" ${c === selectedCat ? "selected" : ""}>${c === "All" ? "All Categories" : c}</option>`)
+    .map(
+      (c) =>
+        `<option value="${c}" ${c === selectedCat ? "selected" : ""}>${c === "All" ? "All Categories" : c}</option>`,
+    )
     .join("");
 
   const found = items.filter((item) => {
     if (item.status !== "Found") return false;
     const matchesCat = selectedCat === "All" || item.category === selectedCat;
-    const hay = `${item.title} ${item.category} ${item.location} ${item.description}`.toLowerCase();
+    const hay =
+      `${item.title} ${item.category} ${item.location} ${item.description}`.toLowerCase();
     return matchesCat && (!search || hay.includes(search));
   });
 
@@ -137,7 +159,7 @@ function renderFoundItems() {
           </div>
           <button type="button" class="btn btn-primary" onclick="quickClaim(${it.id})">Claim This Item</button>
         </div>
-      </article>`
+      </article>`,
     )
     .join("");
 }
@@ -147,8 +169,12 @@ window.quickClaim = function (id) {
   document.getElementById("claim-item-select").value = String(id);
 };
 
-document.getElementById("search-input").addEventListener("input", renderFoundItems);
-document.getElementById("category-filter").addEventListener("change", renderFoundItems);
+document
+  .getElementById("search-input")
+  .addEventListener("input", renderFoundItems);
+document
+  .getElementById("category-filter")
+  .addEventListener("change", renderFoundItems);
 
 /* Report Found Form */
 document.getElementById("report-form").addEventListener("submit", (e) => {
@@ -167,7 +193,7 @@ document.getElementById("report-form").addEventListener("submit", (e) => {
       date: fd.get("date_found"),
       photo: photoUrl || "uploads/item_692fc01b18484.jpg",
       status: "Found",
-      claimedBy: ""
+      claimedBy: "",
     });
     saveItems();
     e.target.reset();
@@ -195,7 +221,10 @@ function renderClaimOptions() {
     return;
   }
   select.innerHTML = available
-    .map((i) => `<option value="${i.id}">${i.title} (${i.category} - ${i.location})</option>`)
+    .map(
+      (i) =>
+        `<option value="${i.id}">${i.title} (${i.category} - ${i.location})</option>`,
+    )
     .join("");
 }
 
@@ -215,12 +244,16 @@ document.getElementById("claim-form").addEventListener("submit", (e) => {
   e.target.reset();
   renderFoundItems();
   switchView("found");
-  showToast("Claim submitted! Please coordinate with Campus Security for verification.");
+  showToast(
+    "Claim submitted! Please coordinate with Campus Security for verification.",
+  );
 });
 
 /* Admin View */
 function renderAdmin() {
-  document.getElementById("admin-login-box").classList.toggle("hidden", isAdmin);
+  document
+    .getElementById("admin-login-box")
+    .classList.toggle("hidden", isAdmin);
   document.getElementById("admin-panel").classList.toggle("hidden", !isAdmin);
   if (!isAdmin) return;
 
@@ -245,7 +278,7 @@ function renderAdmin() {
         </td>
         <td>${it.claimedBy || "-"}</td>
         <td><button type="button" class="btn btn-danger" onclick="deleteItem(${it.id})">Delete</button></td>
-      </tr>`
+      </tr>`,
     )
     .join("");
 }
@@ -288,11 +321,15 @@ document.getElementById("logout-btn").addEventListener("click", () => {
 });
 
 document.getElementById("select-all").addEventListener("change", (e) => {
-  document.querySelectorAll(".row-check").forEach((cb) => (cb.checked = e.target.checked));
+  document
+    .querySelectorAll(".row-check")
+    .forEach((cb) => (cb.checked = e.target.checked));
 });
 
 document.getElementById("bulk-delete-btn").addEventListener("click", () => {
-  const ids = Array.from(document.querySelectorAll(".row-check:checked")).map((cb) => Number(cb.value));
+  const ids = Array.from(document.querySelectorAll(".row-check:checked")).map(
+    (cb) => Number(cb.value),
+  );
   if (!ids.length) return;
   items = items.filter((i) => !ids.includes(i.id));
   saveItems();
@@ -322,7 +359,7 @@ document.getElementById("lost-form").addEventListener("submit", (e) => {
     date: fd.get("date_lost"),
     photo: "uploads/item_692fcb2dbdf33.jpg",
     status: "Lost",
-    claimedBy: ""
+    claimedBy: "",
   });
   saveItems();
   e.target.reset();
